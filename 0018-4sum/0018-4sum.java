@@ -2,27 +2,28 @@ class Solution {
     public List<List<Integer>> fourSum(int[] nums, int target) {
         List<List<Integer>> res = new ArrayList<>();
         Arrays.sort(nums);
-        for (int a = 0; a < nums.length - 3; a++) {
-            if (a > 0 && nums[a] == nums[a - 1]) {
+        
+        for (int i = 0; i < nums.length - 3; i++) {
+            if (i > 0 && nums[i] == nums[i - 1]) {
                 continue;
             }
-            for (int b = a + 1; b < nums.length - 2; b++) {
-                if (b > a + 1 && nums[b] == nums[b - 1]) {
+            for (int j = i + 1; j < nums.length - 2; j++) {
+                if (j > i + 1 && nums[j] == nums[j - 1]) {
                     continue;
                 }
-                int j = b + 1;
-                int k = nums.length - 1;
-                while (j < k) {
-                    long total = (long) nums[a] + nums[b] + nums[j] + nums[k];
+                int k = j + 1;
+                int l = nums.length - 1;
+                while (k < l) {
+                    long total = (long) nums[i] + nums[j] + nums[k] + nums[l];
                     if (total > target) {
-                        k--;
+                        l--;
                     } else if (total < target) {
-                        j++;
+                        k++;
                     } else {
-                        res.add(Arrays.asList(nums[a], nums[b], nums[j], nums[k]));
-                        j++;
-                        while (nums[j] == nums[j - 1] && j < k) {
-                            j++;
+                        res.add(Arrays.asList(nums[i], nums[j], nums[k], nums[l]));
+                        k++;
+                        while (nums[k] == nums[k - 1] && k < l) {
+                            k++;
                         }
                     }
                 }
