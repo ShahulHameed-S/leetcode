@@ -1,15 +1,25 @@
 class Solution {
     public int compareVersion(String version1, String version2) {
-        String[] v1 = version1.split("\\.");
-        String[] v2 = version2.split("\\.");
-
-        int len = Math.max(v1.length, v2.length);
+        String[] a = version1.split("\\.");
+        String[] b = version2.split("\\.");
+        int len = Math.max(version1.length(), version2.length());
+        int c = 0;
+        int d = 0;
         for (int i = 0; i < len; i++) {
-            int num1 = i < v1.length ? Integer.parseInt(v1[i]) : 0;
-            int num2 = i < v2.length ? Integer.parseInt(v2[i]) : 0;
-            if (num1 < num2) return -1;
-            if (num1 > num2) return 1;
+            if (i < a.length) {
+                c += Integer.parseInt(a[i]);
+            }
+            if (i < b.length) {
+                d += Integer.parseInt(b[i]);
+            }
+            if (c < d) {
+                return -1;
+            } 
+            else if (d < c) {
+                return 1;
+            }
         }
+
         return 0;
     }
 }
